@@ -1,0 +1,16 @@
+# Plantilla de Render Blueprint: crea el servicio con un solo clic.
+# Documentacion: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: descargas-youtube
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      # Clave de acceso (definela al crear el servicio; si la dejas vacia,
+      # cualquiera que conozca el enlace podria usar tu servicio).
+      - key: ACCESS_KEY
+        sync: false
+      # Descargas en paralelo. El plan gratuito tiene 512 MB de RAM: dejalo en 1.
+      - key: MAX_SIMULTANEOS
+        value: "1"

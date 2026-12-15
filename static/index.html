@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Descargas YouTube</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <div class="envoltura">
+    <header>
+      <h1>Descargas YouTube</h1>
+      <p class="subtitulo">
+        Pega los enlaces, elige la calidad y guarda el archivo en este dispositivo.
+      </p>
+      <p class="motor" id="motor">Cargando...</p>
+    </header>
+
+    <section class="tarjeta" id="seccion-clave" hidden>
+      <label for="clave">Clave de acceso</label>
+      <div class="fila-clave">
+        <input type="password" id="clave" placeholder="Escribe la clave del servicio" autocomplete="off">
+        <button id="boton-clave" class="boton secundario">Entrar</button>
+      </div>
+      <p class="nota" id="nota-clave"></p>
+    </section>
+
+    <section class="tarjeta" id="seccion-formulario">
+      <label for="urls">Enlaces (una dirección por línea)</label>
+      <textarea id="urls" rows="4" spellcheck="false"
+        placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
+
+      <div class="opciones">
+        <div class="grupo">
+          <label>Formato</label>
+          <div class="segmentado" id="modo">
+            <button type="button" data-valor="video" class="activo">Video (MP4)</button>
+            <button type="button" data-valor="audio">Solo audio (MP3)</button>
+          </div>
+        </div>
+        <div class="grupo" id="grupo-calidad">
+          <label for="calidad">Calidad máxima</label>
+          <select id="calidad">
+            <option value="360">360p</option>
+            <option value="720">720p</option>
+            <option value="1080" selected>1080p</option>
+            <option value="2160">2160p (4K)</option>
+            <option value="mejor">La mejor disponible</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="descargar" class="boton principal">Añadir a la cola</button>
+      <p class="nota" id="nota-formulario"></p>
+    </section>
+
+    <section id="cola"></section>
+
+    <footer>
+      <p>Servicio de uso personal. Descarga solo contenido propio o con autorización del titular de los derechos.</p>
+      <p class="pequeno">Los archivos se borran del servidor en cuanto los guardas (o a los 15 minutos).</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

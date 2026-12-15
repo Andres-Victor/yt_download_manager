@@ -1,0 +1,266 @@
+/* estilos.css — Descargas YouTube (tema oscuro, adaptable a móvil) */
+
+:root {
+  --fondo: #0f1115;
+  --tarjeta: #171a21;
+  --borde: #262b36;
+  --texto: #e8eaed;
+  --texto-suave: #9aa0a6;
+  --acento: #ff4d6d;
+  --acento2: #ff8a3d;
+  --verde: #3ddc84;
+  --rojo: #ff6b6b;
+  --ambar: #ffc857;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+.envoltura {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo {
+  margin: 8px 0 4px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.motor {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
+}
+
+textarea, select, input[type="password"] {
+  width: 100%;
+  background: #0d0f13;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto);
+  padding: 12px;
+  font-size: 1rem;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  resize: vertical;
+}
+
+textarea:focus, select:focus, input:focus {
+  outline: 2px solid var(--acento);
+  outline-offset: -1px;
+}
+
+textarea {
+  margin-bottom: 14px;
+}
+
+.opciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.opciones .grupo { flex: 1 1 200px; }
+
+.segmentado {
+  display: flex;
+  background: #0d0f13;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.segmentado button {
+  flex: 1;
+  padding: 10px 6px;
+  background: transparent;
+  border: none;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.segmentado button.activo {
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  color: #fff;
+  font-weight: 600;
+}
+
+select { font-family: inherit; }
+
+.boton {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.boton:active { filter: brightness(0.85); }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.boton.principal {
+  width: 100%;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  color: #fff;
+  font-weight: 600;
+}
+
+.boton.secundario {
+  background: #2a3040;
+  color: var(--texto);
+}
+
+.boton.guardar {
+  background: var(--verde);
+  color: #06281a;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+  padding: 11px 18px;
+}
+
+.fila-clave { display: flex; gap: 8px; }
+.fila-clave input { flex: 1; }
+
+.nota {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  min-height: 1em;
+}
+
+.nota.error { color: var(--rojo); }
+
+/* ----- Tarjetas de la cola ----- */
+
+.elemento {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.elemento .cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.elemento .titulo {
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.elemento .titulo.sin-titulo { color: var(--texto-suave); font-size: 0.85rem; }
+
+.chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chip.en-cola     { background: #2a3040; color: var(--texto-suave); }
+.chip.descargando { background: #34240d; color: var(--ambar); }
+.chip.procesando  { background: #34240d; color: var(--ambar); }
+.chip.listo       { background: #0f3320; color: var(--verde); }
+.chip.descargado  { background: #0f3320; color: var(--verde); }
+.chip.error       { background: #3a1216; color: var(--rojo); }
+.chip.expirado    { background: #2a3040; color: var(--texto-suave); }
+
+.barra {
+  height: 8px;
+  background: #0d0f13;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.barra .relleno {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.barra.indeterminada .relleno {
+  width: 35%;
+  animation: deslizar 1.1s infinite ease-in-out;
+}
+
+@keyframes deslizar {
+  0%   { margin-left: -35%; }
+  100% { margin-left: 100%; }
+}
+
+.elemento .detalle {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.elemento .detalle.error { color: var(--rojo); }
+.elemento .detalle a { color: var(--ambar); }
+
+.elemento .acciones { margin-top: 10px; }
+
+footer {
+  margin-top: 26px;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+footer .pequeno { opacity: 0.75; }
+
+@media (max-width: 480px) {
+  .envoltura { padding: 18px 12px 40px; }
+  header h1 { font-size: 1.4rem; }
+  .opciones { flex-direction: column; }
+}
